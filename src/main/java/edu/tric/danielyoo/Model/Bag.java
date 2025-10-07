@@ -29,13 +29,13 @@ public class Bag {
     }
 
     public Shape peekSwapPiece() {
-        return heldPieceShape;
+        return this.heldPieceShape;
     }
 
     public Shape replaceSwapPiece(Shape newPieceShape) {
         if (!this.isSwappable) return null;
-        Shape originalBagPiece = heldPieceShape;
-        heldPieceShape = newPieceShape;
+        Shape originalBagPiece = this.heldPieceShape;
+        this.heldPieceShape = newPieceShape;
         this.isSwappable = false;
         return originalBagPiece;
     }
@@ -44,14 +44,18 @@ public class Bag {
         this.isSwappable = true;
     }
 
+    public boolean canSwap() {
+        return this.isSwappable;
+    }
+
     public Shape getNextPiece() {
-        if (currentPieces.size() < 7) {
+        if (this.currentPieces.size() < 7) {
             addAnotherBag();
         }
-        return currentPieces.remove(0);
+        return this.currentPieces.remove(0);
     }
 
     public ArrayList<Shape> getAllPieces() {
-        return currentPieces;
+        return this.currentPieces;
     }
 }
