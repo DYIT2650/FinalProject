@@ -47,13 +47,17 @@ public class Shadow {
 
     private void occupyShadowNodes() {
         for (BoardNode node : this.shadowNodes) {
-            node.occupy(this.shape, true);
+            if (!node.isOccupied() || node.isShadow()) {
+                node.occupy(this.shape, true);
+            }
         }
     }
 
     private void clearNodes() {
         for (BoardNode node : this.shadowNodes) {
-            node.occupy(null, false);
+            if (node.isShadow()) {
+                node.occupy(null, false);
+            }
         }
         this.shadowNodes.clear();
     }
