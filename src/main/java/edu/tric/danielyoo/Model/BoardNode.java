@@ -1,5 +1,6 @@
 package edu.tric.danielyoo.Model;
 
+import edu.tric.danielyoo.Shared.GameplayConstants;
 import edu.tric.danielyoo.Shared.Shape;
 import edu.tric.danielyoo.Shared.Vector2;
 import javafx.scene.paint.Color;
@@ -38,7 +39,7 @@ public class BoardNode {
             }
             return color;
         }
-        return Color.WHITE;
+        return GameplayConstants.DEFAULT_CELL_COLOR;
     }
 
     public void occupy(Shape shape, boolean isShadow) {
