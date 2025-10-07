@@ -15,14 +15,19 @@ public class Tetra {
     private int rotation;
 
     //We don't change the nodes yet, because we get the nodes it would spawn and then outside this class, we would call init() once we know those nodes aren't occupied already
-    public Tetra(Shape shape, GameBoard gameboard) {
+    public Tetra(Shape shape, GameBoard gameboard, boolean useSecondarySpawn) {
         this.shape = shape;
         this.rotation = 0;
         this.centralNode = null;
         this.nodes = new ArrayList<BoardNode>();
-        Vector2 initialNodePosition = gameboard.getSpawnNode().getPosition();
+        Vector2 initialNodePosition = useSecondarySpawn
+            ? gameboard.getSecondSpawNode().getPosition()
+            : gameboard.getSpawnNode().getPosition();
         for (Vector2 coordinate : shape.getCoordinates()){
             BoardNode node = gameboard.getNode(coordinate.add(initialNodePosition));
+            if (node == null) {
+                throw new IllegalStateException("Piece spawned out of bounds");
+            }
             this.nodes.add(node);
         }
         this.centralNode = this.nodes.get(0);
@@ -54,7 +59,7 @@ public class Tetra {
         for (int i = 0; i < this.nodes.size(); i++){
             BoardNode node = this.nodes.get(i);
             BoardNode lookAtNode = gameboard.getNode(node.getPosition().add(direction));
-            if (lookAtNode == null){
+            if (lookAtNode == null || (!containsNode(lookAtNode) && lookAtNode.isOccupied() && !lookAtNode.isShadow())){
                 return false;
             }
             newNodes.add(lookAtNode);
@@ -113,17 +118,17 @@ public class Tetra {
             //try out wallkick offset to node
             Vector2 nodePosition = node.getPosition().add(rotationVector);
 
-            //2D rotation: (x', y') = (cx + (y-cy)*dir, cy + (x-cx)*dir)
+            //2D rotation: (x', y') = (cx + (y-cy)*dir, cy - (x-cx)*dir) with inverted Y-axis
             int dx = centerOfRotation.getX() - nodePosition.getX();
-            int dy = nodePosition.getY() - centerOfRotation.getY();
+            int dy = centerOfRotation.getY() - nodePosition.getY();
             Vector2 rotatedPosition = new Vector2(
                 centerOfRotation.getX() + (dy * directionMultiplier),
-                centerOfRotation.getY() + (dx * directionMultiplier)
+                centerOfRotation.getY() - (dx * directionMultiplier)
             );
 
             //check if rotated position is valid
             BoardNode lookAtNode = gameBoard.getNode(rotatedPosition);
-            if (lookAtNode == null || (!containsNode(lookAtNode) && lookAtNode.isOccupied())){
+            if (lookAtNode == null || (!containsNode(lookAtNode) && lookAtNode.isOccupied() && !lookAtNode.isShadow())){
                 return false;
             }
 
@@ -168,6 +173,20 @@ public class Tetra {
             r = 0;
         }
         return r;
+    }
+
+    public void solidify() {
+        this.shadow.destroy();
+        for (BoardNode node : this.nodes) {
+            node.occupy(this.shape, false);
+        }
+    }
+
+    public void destroy(){
+        this.shadow.destroy();
+        for (BoardNode node : this.nodes) {
+            node.occupy(null, false);
+        }
     }
 
     public Shape getShape() {
