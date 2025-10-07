@@ -8,10 +8,12 @@ public class BoardNode {
     private boolean occupied;
     private Shape shape;
     private Vector2 position;
+    private boolean isShadow;
 
     public BoardNode(int x, int y) {
         this.occupied = false;
         this.shape = null;
+        this.isShadow = false;
         this.position = new Vector2(x, y);
     }
 
@@ -25,18 +27,25 @@ public class BoardNode {
 
     public Color getColor(){
         if (this.occupied){
-            return this.shape.getColor();
+            Color color = this.shape.getColor();
+            //shadow should look transparent, we'll adjust it here
+            if (this.isShadow) {
+                color = color.deriveColor(0, 1, 1, 0.3);
+            }
+            return color;
         }
         return Color.WHITE;
     }
 
-    public void occupy(Shape shape) {
+    public void occupy(Shape shape, boolean isShadow) {
         if (shape != null) {
             this.occupied = true;
             this.shape = shape;
+            this.isShadow = isShadow;
         } else {
             this.occupied = false;
             this.shape = null;
+            this.isShadow = false;
         }
     }
 

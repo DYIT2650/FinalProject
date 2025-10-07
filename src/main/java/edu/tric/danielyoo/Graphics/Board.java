@@ -28,14 +28,17 @@ public class Board {
 
     //this assumes that dataNodes is the same size as our board nodes; as we're using similar construction, this assumption should be good
     public void draw(BoardNode[][] dataNodes){
+        gc.setFill(Color.WHITE);
+        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
         for (int r = 0; r < HEIGHT; r++) {
             for (int c = 0; c < WIDTH; c++) {
                 BoardNode dataNode = dataNodes[c][r];
-                gc.setFill(dataNode.getColor());
+                Color color = dataNode.getColor();
+                gc.setFill(color);
                 gc.fillRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
                 gc.setStroke(Color.GRAY);
                 //stroke only 2+ so that the top is visibly where you bust out
-                if (r >= 2 || dataNode.isOccupied()){ 
+                if (r >= 2 || dataNode.isOccupied()){
                     gc.strokeRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
                 }
             }

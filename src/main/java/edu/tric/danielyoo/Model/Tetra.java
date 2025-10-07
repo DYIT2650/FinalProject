@@ -10,6 +10,7 @@ public class Tetra {
 
     private ArrayList<BoardNode> nodes;
     private BoardNode centralNode;
+    private Shadow shadow;
 
     //We don't change the nodes yet, because we get the nodes it would spawn and then outside this class, we would call init() once we know those nodes aren't occupied already
     public Tetra(Shape shape, GameBoard gameboard) {
@@ -24,15 +25,17 @@ public class Tetra {
         this.centralNode = this.nodes.get(0);
     }
 
-    public boolean init(){
+    public boolean init(GameBoard gameBoard){
         boolean isSuccessful = true;
         for (int i = 0; i < this.nodes.size(); i++){
             BoardNode node = nodes.get(i);
             if (node.isOccupied()){
                 isSuccessful = false;
             }
-            node.occupy(this.shape);
+            node.occupy(this.shape, false);
         }
+        this.shadow = new Shadow(this.shape);
+        this.shadow.update(this.nodes, gameBoard);
         return isSuccessful;
     }
 
@@ -60,9 +63,9 @@ public class Tetra {
         //loop through once more and unocupy old nodes
         for (int i = 0; i < this.nodes.size(); i++){
             BoardNode node = this.nodes.get(i);
-            node.occupy(null);
+            node.occupy(null, false);
             BoardNode newNode = newNodes.get(i);
-            newNode.occupy(this.shape);
+            newNode.occupy(this.shape, false);
         }
         this.centralNode = potentialCentralNode;
         this.nodes = newNodes;
@@ -70,8 +73,9 @@ public class Tetra {
         //finally loop one more time to reoccupy the nodes
         for (int i = 0; i < this.nodes.size(); i++){
             BoardNode node = this.nodes.get(i);
-            node.occupy(this.shape);
+            node.occupy(this.shape, false);
         }
+        this.shadow.update(this.nodes, gameboard);
         return true;
     }
 

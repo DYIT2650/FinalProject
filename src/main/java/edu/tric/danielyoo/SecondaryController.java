@@ -27,6 +27,7 @@ public class SecondaryController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         root.getChildren().add(board.getCanvas());
         App.getScene().setOnKeyPressed(this::handleKeyPress);
+        update();
     }
 
     private Tetra spawnNewPiece(){
@@ -38,7 +39,7 @@ public class SecondaryController implements Initializable {
     private void update(){
         if (currentPiece == null){
             currentPiece = spawnNewPiece();
-            boolean isSuccessfulSpawn = currentPiece.init();
+            boolean isSuccessfulSpawn = currentPiece.init(this.gameboard);
             if (!isSuccessfulSpawn){
                 System.out.println("Lost Game!");
                 //TODO: handle actual game loss here?
