@@ -50,11 +50,19 @@ public class SecondaryController implements Initializable {
 
     private void handleKeyPress(KeyEvent e){
         switch (e.getCode()) {
+            case A:
             case LEFT:
                 this.currentPiece.tryMove(new Vector2(-1, 0), this.gameboard);
                 break;
+            case D:
             case RIGHT:
                 this.currentPiece.tryMove(new Vector2(1, 0), this.gameboard);
+                break;
+            case U:
+                this.currentPiece.tryRotation(1, this.gameboard);
+                break;
+            case I:
+                this.currentPiece.tryRotation(-1, this.gameboard);
                 break;
             default:
                 System.out.println("UNDEFINED");
