@@ -2,17 +2,16 @@ package edu.tric.danielyoo.Model;
 
 import edu.tric.danielyoo.Shared.Shape;
 import edu.tric.danielyoo.Shared.Vector2;
+import javafx.scene.paint.Color;
 
 public class BoardNode {
-    private boolean occupied = false;
-    private Shape shape = null;
-    private boolean isShadow = false;
+    private boolean occupied;
+    private Shape shape;
     private Vector2 position;
 
     public BoardNode(int x, int y) {
         this.occupied = false;
         this.shape = null;
-        this.isShadow = false;
         this.position = new Vector2(x, y);
     }
 
@@ -24,22 +23,17 @@ public class BoardNode {
         return this.position;
     }
 
-    public void occupy(Shape shape, boolean isShadow) {
+    public Color getColor(){
+        if (this.occupied){
+            return this.shape.getColor();
+        }
+        return Color.WHITE;
+    }
+
+    public void occupy(Shape shape) {
         if (shape != null) {
-            if (shape == Shape.X) {
-                this.occupied = true;
-                this.shape = shape;
-                return;
-            }
-            if (!isShadow) {
-                this.occupied = true;
-                this.shape = shape;
-                this.isShadow = false;
-            } else {
-                this.shape = shape;
-                this.isShadow = true;
-                this.occupied = false;
-            }
+            this.occupied = true;
+            this.shape = shape;
         } else {
             this.occupied = false;
             this.shape = null;
@@ -47,11 +41,7 @@ public class BoardNode {
     }
 
     public Shape getShape() {
-        return shape;
-    }
-
-    public boolean isShadow() {
-        return this.isShadow;
+        return this.shape;
     }
 
     @Override

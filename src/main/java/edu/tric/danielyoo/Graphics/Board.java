@@ -1,51 +1,44 @@
 package edu.tric.danielyoo.Graphics;
 
-import edu.tric.danielyoo.Shared.Shape;
+import edu.tric.danielyoo.Model.BoardNode;
+import edu.tric.danielyoo.Shared.GameplayConstants;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class Board {
-    private int CELL_SIZE = 20;
-    private int ROWS = 20;
-    private int COLUMNS = 10;
-    private Canvas canvas = new Canvas(CELL_SIZE * 10, CELL_SIZE * 20);
     private GraphicsContext gc;
-    private Node[][] nodes;
-
+    private final int WIDTH = GameplayConstants.WIDTH;
+    private final int HEIGHT = GameplayConstants.HEIGHT;
+    private final int CELL_SIZE = GameplayConstants.CELL_SIZE;
+    //comp feels right here
+    private Canvas canvas = new Canvas(CELL_SIZE * WIDTH, CELL_SIZE * HEIGHT);
     
+    //just a dumb class that will display exactly what it receives, shouldn't hold state regarding what nodes it has because it will be passed in
     public Board(){
         this.gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.BLACK);  // or whatever color you want
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        nodes = new Node[ROWS][COLUMNS];
-        for (int i = 0; i < ROWS; i++){
-            for (int j = 0; j < COLUMNS; j++){
-                Node node = new Node(i, j);
-                this.nodes[i][j] = node;
-                if (i > 5){
-                    node.occupy(Shape.J);
-                }
-            }
-        }
     }
 
+    //expose this so the app can mount the canvas to root
     public Canvas getCanvas(){
         return this.canvas;
     }
 
-    public void draw(){
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLUMNS; c++) {
-                gc.setFill(nodes[r][c].getShape().getColor());
+    //this assumes that dataNodes is the same size as our board nodes; as we're using similar construction, this assumption should be good
+    public void draw(BoardNode[][] dataNodes){
+        for (int r = 0; r < HEIGHT; r++) {
+            for (int c = 0; c < WIDTH; c++) {
+                BoardNode dataNode = dataNodes[c][r];
+                gc.setFill(dataNode.getColor());
                 gc.fillRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
                 gc.setStroke(Color.GRAY);
-                gc.strokeRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+                //stroke only 2+ so that the top is visibly where you bust out
+                if (r >= 2 || dataNode.isOccupied()){ 
+                    gc.strokeRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+                }
             }
         }
-    }
-    
-    public Node getNode(int row, int col) {
-        return nodes[row][col];
     }
 }
