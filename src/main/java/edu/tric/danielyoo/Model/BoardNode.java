@@ -10,6 +10,10 @@ public class BoardNode {
     private Vector2 position;
     private boolean isShadow;
 
+    public boolean isShadow() {
+        return isShadow;
+    }
+
     public BoardNode(int x, int y) {
         this.occupied = false;
         this.shape = null;
