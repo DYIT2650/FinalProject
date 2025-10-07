@@ -13,11 +13,13 @@ public class Tetra {
     private BoardNode centralNode;
     private Shadow shadow;
     private int rotation;
+    private boolean tSpun;
 
     //We don't change the nodes yet, because we get the nodes it would spawn and then outside this class, we would call init() once we know those nodes aren't occupied already
     public Tetra(Shape shape, GameBoard gameboard, boolean useSecondarySpawn) {
         this.shape = shape;
         this.rotation = 0;
+        this.tSpun = false;
         this.centralNode = null;
         this.nodes = new ArrayList<BoardNode>();
         Vector2 initialNodePosition = useSecondarySpawn
@@ -92,6 +94,7 @@ public class Tetra {
         if (this.shape == Shape.O){
             return false;
         }
+        this.tSpun = false;
         int desiredRotation = normalizeRotation(this.rotation + rotationMultiplier);
         Vector2[][] wallkickVectors = this.shape == Shape.I ? Wallkick.I_ROTATION_VECTORS.getVectors() : Wallkick.ROTATION_VECTORS.getVectors();
         Vector2[] currentTests = wallkickVectors[this.rotation];
@@ -99,6 +102,9 @@ public class Tetra {
         for (int i = 0; i < currentTests.length; i++){
             Vector2 rotationVector = currentTests[i].subtract(wallkickVectors[desiredRotation][i]);
             if (rotate(rotationVector, rotationMultiplier, gameboard)){
+                if (this.shape == Shape.T) {
+                    this.tSpun = checkTSpin(gameboard);
+                }
                 return true;
             }
         }
@@ -165,6 +171,26 @@ public class Tetra {
         return false;
     }
 
+    private boolean checkTSpin(GameBoard gameBoard) {
+        int filledCorners = 0;
+        Vector2[] tSpinVectors = {
+            new Vector2(-1, 1),
+            new Vector2(1, -1),
+            new Vector2(1, 1),
+            new Vector2(-1, -1)
+        };
+
+        for (Vector2 tSpinVector : tSpinVectors) {
+            Vector2 checkPos = this.centralNode.getPosition().add(tSpinVector);
+            BoardNode lookAtNode = gameBoard.getNode(checkPos);
+            if (lookAtNode == null || lookAtNode.isOccupied()) {
+                filledCorners++;
+            }
+        }
+
+        return filledCorners >= 3;
+    }
+
     //since we're accessing the rotational vectors via array, we want to normalize the number from 0->3
     private int normalizeRotation(int r){
         if (r < 0){
@@ -191,6 +217,10 @@ public class Tetra {
 
     public Shape getShape() {
         return shape;
+    }
+
+    public boolean isTSpin() {
+        return this.tSpun;
     }
 
 }
