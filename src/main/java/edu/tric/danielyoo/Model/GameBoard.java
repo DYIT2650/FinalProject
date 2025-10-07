@@ -30,7 +30,11 @@ public class GameBoard {
 
     //all methods to get a node should be consistent?
     public BoardNode getSpawnNode(){
-        return getNode(new Vector2(WIDTH/2, 0));
+        return getNode(new Vector2(WIDTH/2, 2));
+    }
+
+    public BoardNode getSecondSpawNode(){
+        return getNode(new Vector2(WIDTH/2, 3));
     }
 
     public BoardNode[][] getNodes(){
