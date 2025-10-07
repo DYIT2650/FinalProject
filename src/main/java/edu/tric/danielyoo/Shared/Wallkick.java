@@ -12,9 +12,9 @@ public enum Wallkick {
         {
             new Vector2(0, 0),
             new Vector2(1, 0),
-            new Vector2(1, -1),
-            new Vector2(0, 2),
-            new Vector2(1, 2)
+            new Vector2(1, 1),
+            new Vector2(0, -2),
+            new Vector2(1, -2)
         },
         {
             new Vector2(0, 0),
@@ -26,9 +26,9 @@ public enum Wallkick {
         {
             new Vector2(0, 0),
             new Vector2(-1, 0),
-            new Vector2(-1, -1),
-            new Vector2(0, 2),
-            new Vector2(-1, 2)
+            new Vector2(-1, 1),
+            new Vector2(0, -2),
+            new Vector2(-1, -2)
         }
     }),
 
@@ -44,22 +44,22 @@ public enum Wallkick {
             new Vector2(-1, 0),
             new Vector2(0, 0),
             new Vector2(0, 0),
-            new Vector2(0, 1),
-            new Vector2(0, -2)
+            new Vector2(0, -1),
+            new Vector2(0, 2)
         },
         {
-            new Vector2(-1, 1),
+            new Vector2(-1, -1),
             new Vector2(0, 0),
-            new Vector2(1, 1),
-            new Vector2(-2, 1),
+            new Vector2(1, -1),
+            new Vector2(-2, -1),
             new Vector2(-2, 0)
         },
         {
-            new Vector2(0, 1),
-            new Vector2(0, 1),
-            new Vector2(0, 1),
             new Vector2(0, -1),
-            new Vector2(0, 2)
+            new Vector2(0, -1),
+            new Vector2(0, -1),
+            new Vector2(0, 1),
+            new Vector2(0, -2)
         }
     });
 
