@@ -5,10 +5,16 @@ import java.util.ResourceBundle;
 
 import edu.tric.danielyoo.Graphics.Board;
 import edu.tric.danielyoo.Model.TetrisGame;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 public class SecondaryController implements Initializable {
     @FXML
@@ -17,29 +23,50 @@ public class SecondaryController implements Initializable {
     private Board board;
     private TetrisGame game;
 
+    private Label scoreLabel;
+    private Label levelLabel;
+    private Label linesLabel;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         this.board = new Board();
         //honestly for some reason this feels kind of ugly, but might be the best way unless i can figure out a way for custom event emitter outside of observables
         this.game = new TetrisGame(() -> this.board.draw(this.game.getGameBoard().getNodes()));
 
-        this.root.getChildren().add(this.board.getCanvas());
+        this.scoreLabel = new Label("Score: 0");
+        this.levelLabel = new Label("Level: 1");
+        this.linesLabel = new Label("Lines: 0");
+
+        this.scoreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        this.levelLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        this.linesLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+
+        //testing creating a side box
+        VBox labelsBox = new VBox(10); 
+        labelsBox.setPadding(new Insets(10));
+        labelsBox.setPrefWidth(150); 
+        labelsBox.setMinWidth(150);
+        labelsBox.getChildren().addAll(this.scoreLabel, this.levelLabel, this.linesLabel);
+
+        //add a second box and add the canvas to it from the board
+        HBox mainLayout = new HBox(20); 
+        mainLayout.getChildren().addAll(labelsBox, this.board.getCanvas());
+
+        this.root.getChildren().add(mainLayout);
+
         App.getScene().setOnKeyPressed(this::handleKeyPress);
         App.getScene().setOnKeyReleased(this::handleKeyRelease);
 
-        //TODO: connect these to UI components to update, there might be a better way than observables? 
-        //could implement an eventbus pattern here but could be overkill and unnecessary, depends on exactly what we want to emit and consume. it would solve the first problem though
-        this.game.scoreProperty().addListener((obs, oldVal, newVal) -> {
-            System.out.println("Score changed: " + newVal);
-        });
-
-        this.game.levelProperty().addListener((obs, oldVal, newVal) -> {
-            System.out.println("Level changed: " + newVal);
-        });
-
-        this.game.linesClearedProperty().addListener((obs, oldVal, newVal) -> {
-            System.out.println("Lines cleared: " + newVal);
-        });
+        //bind the labels to emitted properties
+        this.scoreLabel.textProperty().bind(
+            Bindings.concat("Score: ", this.game.scoreProperty().asString())
+        );
+        this.levelLabel.textProperty().bind(
+            Bindings.concat("Level: ", this.game.levelProperty().asString())
+        );
+        this.linesLabel.textProperty().bind(
+            Bindings.concat("Lines: ", this.game.linesClearedProperty().asString())
+        );
 
         this.game.start();
         this.board.draw(this.game.getGameBoard().getNodes());
