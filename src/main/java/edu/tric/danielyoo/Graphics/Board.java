@@ -40,8 +40,9 @@ public class Board {
                 gc.setFill(color);
                 gc.fillRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
                 gc.setStroke(GameplayConstants.CELL_BORDER_COLOR);
-                //stroke only 2+ so that the top is visibly where you bust out
-                if (r >= 2 || dataNode.isOccupied()){
+                //stroke only 2+ so that the top is visibly where you bust out) but only for the actual game board, not preview
+                if (!(this.width == GameplayConstants.WIDTH && this.height == GameplayConstants.HEIGHT) || 
+                    (r >= 2 || dataNode.isOccupied())){
                     gc.strokeRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
                 }
             }

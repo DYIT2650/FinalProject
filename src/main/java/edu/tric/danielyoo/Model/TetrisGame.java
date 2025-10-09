@@ -411,4 +411,8 @@ public class TetrisGame {
     public boolean isRunning() {
         return this.isRunning;
     }
+
+    public Bag getBag() {
+        return this.bag;
+    }
 }

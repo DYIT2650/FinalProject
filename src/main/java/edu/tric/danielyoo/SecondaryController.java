@@ -5,6 +5,7 @@ import java.util.ResourceBundle;
 
 import edu.tric.danielyoo.Graphics.Board;
 import edu.tric.danielyoo.Graphics.GameStatsPanel;
+import edu.tric.danielyoo.Graphics.PreviewFrame;
 import edu.tric.danielyoo.Model.TetrisGame;
 import edu.tric.danielyoo.Shared.GameplayConstants;
 import javafx.fxml.FXML;
@@ -20,16 +21,24 @@ public class SecondaryController implements Initializable {
     private Board board;
     private TetrisGame game;
     private GameStatsPanel statsPanel;
+    private PreviewFrame previewFrame;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         this.board = new Board(GameplayConstants.WIDTH, GameplayConstants.HEIGHT);
         this.game = new TetrisGame(() -> this.board.draw(this.game.getGameBoard().getNodes()));
+
         this.statsPanel = new GameStatsPanel();
         this.statsPanel.bindToGame(this.game);
 
+        this.previewFrame = new PreviewFrame();
+        this.previewFrame.bindToGame(this.game);
+
+        VBox leftPanel = new VBox(10);
+        leftPanel.getChildren().addAll(this.previewFrame.getCanvas(), this.statsPanel.getPanel());
+
         HBox mainLayout = new HBox(20);
-        mainLayout.getChildren().addAll(this.statsPanel.getPanel(), this.board.getCanvas());
+        mainLayout.getChildren().addAll(leftPanel, this.board.getCanvas());
         this.root.getChildren().add(mainLayout);
 
         App.getScene().setOnKeyPressed(this::handleKeyPress);

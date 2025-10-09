@@ -4,7 +4,7 @@ import javafx.scene.paint.Color;
 
 //Using enum for shapes so it can be shared across both model + view, simple to get where it should be + the color
 public enum Shape {
-    O(new Vector2[]{new Vector2(0, 0), new Vector2(-1, 0), new Vector2(0, 1), new Vector2(-1, 1)}, Color.GOLD, "O"),
+    O(new Vector2[]{new Vector2(0, 0), new Vector2(-1, 0), new Vector2(0, -1), new Vector2(-1, -1)}, Color.GOLD, "O"),
     L(new Vector2[]{new Vector2(0, 0), new Vector2(-1, 0), new Vector2(1, 0), new Vector2(1, -1)}, Color.RED, "L"),
     J(new Vector2[]{new Vector2(0, 0), new Vector2(-1, 0), new Vector2(1, 0), new Vector2(-1, -1)}, Color.BLUE, "J"),
     I(new Vector2[]{new Vector2(-1, 0), new Vector2(0, 0), new Vector2(1, 0), new Vector2(-2, 0)}, Color.CYAN, "I"),
