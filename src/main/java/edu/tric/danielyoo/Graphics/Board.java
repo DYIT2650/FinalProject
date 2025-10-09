@@ -8,16 +8,19 @@ import javafx.scene.paint.Color;
 
 public class Board {
     private GraphicsContext gc;
-    private final int WIDTH = GameplayConstants.WIDTH;
-    private final int HEIGHT = GameplayConstants.HEIGHT;
+    private int width;
+    private int height;
     private final int CELL_SIZE = GameplayConstants.CELL_SIZE;
     //comp feels right here
-    private Canvas canvas = new Canvas(CELL_SIZE * WIDTH, CELL_SIZE * HEIGHT);
+    private Canvas canvas;
     
     //just a dumb class that will display exactly what it receives, shouldn't hold state regarding what nodes it has because it will be passed in
-    public Board(){
+    public Board(int width, int height){
+        this.canvas = new Canvas(CELL_SIZE * width, CELL_SIZE * height);
+        this.width = width;
+        this.height = height;
         this.gc = canvas.getGraphicsContext2D();
-        gc.setFill(Color.BLACK);  // or whatever color you want
+        gc.setFill(GameplayConstants.BACKGROUND_COLOR);  
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
@@ -30,8 +33,8 @@ public class Board {
     public void draw(BoardNode[][] dataNodes){
         gc.setFill(GameplayConstants.BACKGROUND_COLOR);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        for (int r = 0; r < HEIGHT; r++) {
-            for (int c = 0; c < WIDTH; c++) {
+        for (int r = 0; r < this.height; r++) {
+            for (int c = 0; c < this.width; c++) {
                 BoardNode dataNode = dataNodes[c][r];
                 Color color = dataNode.getColor();
                 gc.setFill(color);
