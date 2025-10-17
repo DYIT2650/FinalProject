@@ -7,18 +7,20 @@ import java.util.Collections;
 import java.util.List;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 //in modern Tetris, a "Bag" is used to have a controlled randomness element. As there are 7 types of pieces in tetris, you would start off with
 //all 7 pieces in the bag, and when a new piece is generated, you grab it from the current bag. once we run out of pieces, we add onto the bag again
 //new pieces. we want to have at least 7 pieces in the bag, but technically can do with just 1 piece left just so long as we can peek into the bag.
 //peeking will be implemented to show the next upcoming piece
 public class Bag {
-    private ArrayList<Shape> currentPieces;
+    private ObservableList<Shape> currentPieces;
     private ObjectProperty<Shape> heldPieceShape;
     private boolean isSwappable;
 
     public Bag() {
-        this.currentPieces = new ArrayList<>();
+        this.currentPieces = FXCollections.observableArrayList();
         this.heldPieceShape = new SimpleObjectProperty<>(null);
         this.isSwappable = true;
         addAnotherBag();
@@ -57,11 +59,22 @@ public class Bag {
         return this.currentPieces.remove(0);
     }
 
-    public ArrayList<Shape> getAllPieces() {
+    public ObservableList<Shape> getAllPieces() {
+        return this.currentPieces;
+    }
+
+    public ObservableList<Shape> currentPiecesProperty() {
         return this.currentPieces;
     }
 
     public ObjectProperty<Shape> heldPieceProperty() {
         return this.heldPieceShape;
+    }
+
+    public void reset() {
+        this.currentPieces.clear();
+        this.heldPieceShape.set(null);
+        this.isSwappable = true;
+        addAnotherBag();
     }
 }

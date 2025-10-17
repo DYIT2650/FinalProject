@@ -1,8 +1,10 @@
 package edu.tric.danielyoo;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import edu.tric.danielyoo.Graphics.BagPreview;
 import edu.tric.danielyoo.Graphics.Board;
 import edu.tric.danielyoo.Graphics.GameStatsPanel;
 import edu.tric.danielyoo.Graphics.PreviewFrame;
@@ -22,10 +24,11 @@ public class SecondaryController implements Initializable {
     private TetrisGame game;
     private GameStatsPanel statsPanel;
     private PreviewFrame previewFrame;
+    private BagPreview bagPreview;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        this.board = new Board(GameplayConstants.WIDTH, GameplayConstants.HEIGHT);
+        this.board = new Board(GameplayConstants.WIDTH, GameplayConstants.HEIGHT, GameplayConstants.CELL_SIZE);
         this.game = new TetrisGame(() -> this.board.draw(this.game.getGameBoard().getNodes()));
 
         this.statsPanel = new GameStatsPanel();
@@ -34,11 +37,14 @@ public class SecondaryController implements Initializable {
         this.previewFrame = new PreviewFrame();
         this.previewFrame.bindToGame(this.game);
 
+        this.bagPreview = new BagPreview();
+        this.bagPreview.bindToGame(this.game);
+
         VBox leftPanel = new VBox(10);
         leftPanel.getChildren().addAll(this.previewFrame.getCanvas(), this.statsPanel.getPanel());
 
         HBox mainLayout = new HBox(20);
-        mainLayout.getChildren().addAll(leftPanel, this.board.getCanvas());
+        mainLayout.getChildren().addAll(leftPanel, this.board.getCanvas(), this.bagPreview.getPanel());
         this.root.getChildren().add(mainLayout);
 
         App.getScene().setOnKeyPressed(this::handleKeyPress);
@@ -108,7 +114,8 @@ public class SecondaryController implements Initializable {
         }
     }
 
-    public void cleanup() {
+    @FXML
+    public void cleanup() throws IOException {
         App.getScene().setOnKeyPressed(null);
         App.getScene().setOnKeyReleased(null);
         this.game.stop();

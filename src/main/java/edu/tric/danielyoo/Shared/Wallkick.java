@@ -1,5 +1,9 @@
 package edu.tric.danielyoo.Shared;
 
+//explanation for these wallkick vectors explained here:
+//for more information on t-spin: https://harddrop.com/wiki/T-Spin
+//essentially test vectors to shift the pieces when rotation at its current position fails
+//enables t-spinning as well as kicking from the side of the walls
 public enum Wallkick {
     ROTATION_VECTORS(new Vector2[][]{
         {

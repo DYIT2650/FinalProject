@@ -148,7 +148,7 @@ public class TetrisGame {
     public void restart() {
         this.stop();
         this.gameBoard = new GameBoard();
-        this.bag = new Bag();
+        this.bag.reset();
         this.currentTetra = null;
         this.initSettings();
         this.start();
