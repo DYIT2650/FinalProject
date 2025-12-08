@@ -8,6 +8,7 @@ import edu.tric.danielyoo.Graphics.BagPreview;
 import edu.tric.danielyoo.Graphics.Board;
 import edu.tric.danielyoo.Graphics.GameStatsPanel;
 import edu.tric.danielyoo.Graphics.PreviewFrame;
+import edu.tric.danielyoo.Graphics.TextFeed;
 import edu.tric.danielyoo.Model.TetrisGame;
 import edu.tric.danielyoo.Shared.GameplayConstants;
 import javafx.fxml.FXML;
@@ -24,6 +25,7 @@ public class SecondaryController implements Initializable {
     private TetrisGame game;
     private GameStatsPanel statsPanel;
     private PreviewFrame previewFrame;
+    private TextFeed textFeed;
     private BagPreview bagPreview;
 
     @Override
@@ -40,8 +42,11 @@ public class SecondaryController implements Initializable {
         this.bagPreview = new BagPreview();
         this.bagPreview.bindToGame(this.game);
 
+        this.textFeed = new TextFeed();
+        this.textFeed.bindToGame(game);
+
         VBox leftPanel = new VBox(10);
-        leftPanel.getChildren().addAll(this.previewFrame.getCanvas(), this.statsPanel.getPanel());
+        leftPanel.getChildren().addAll(this.previewFrame.getCanvas(), this.statsPanel.getPanel(), this.textFeed.getLabel());
 
         HBox mainLayout = new HBox(20);
         mainLayout.getChildren().addAll(leftPanel, this.board.getCanvas(), this.bagPreview.getPanel());

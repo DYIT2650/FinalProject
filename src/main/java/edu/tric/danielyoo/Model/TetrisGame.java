@@ -4,10 +4,10 @@ import edu.tric.danielyoo.Shared.GameplayConstants;
 import edu.tric.danielyoo.Shared.Shape;
 import edu.tric.danielyoo.Shared.Vector2;
 import javafx.animation.AnimationTimer;
-import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
 
 import java.util.ArrayList;
 
@@ -23,7 +23,8 @@ public class TetrisGame {
     private IntegerProperty level;
     private IntegerProperty linesCleared;
     private IntegerProperty combo;
-    private boolean backToBack; //TODO: figure out exactly how we're going to implement this backtoback logic emitting
+    private IntegerProperty backToBack;
+    private StringProperty actionNotification;
 
     private static final int BUFFER_FRAMES = 30;
     private static final int MAX_ROTATIONS = 15;
@@ -66,7 +67,8 @@ public class TetrisGame {
         this.level = new SimpleIntegerProperty(1);
         this.linesCleared = new SimpleIntegerProperty(0);
         this.combo = new SimpleIntegerProperty(0);
-        this.backToBack = false;
+        this.backToBack = new SimpleIntegerProperty(0);
+        this.actionNotification = new SimpleStringProperty("");
         this.buffer = BUFFER_FRAMES;
         this.rotationCount = 0;
         this.isRunning = false;
@@ -299,7 +301,7 @@ public class TetrisGame {
                 linesCleared = "Triple";
             }
             String output = String.format("%s-Spin %s!", tetra.getShape().getName(), linesCleared);
-            System.out.println(output);
+            this.actionNotification.set(output);
         }
 
         if (lineCount == 1) {
@@ -313,6 +315,17 @@ public class TetrisGame {
         }
 
         int addedScore = multiplier * this.level.get();
+
+        if (tSpun || lineCount == 4){
+            backToBack.add(1);
+            if (this.actionNotification.get().isEmpty()) {
+                this.actionNotification.set("Back to back!");
+            } else {
+                this.actionNotification.set(this.actionNotification.get() + " B2B!");
+            }
+        }else{
+            backToBack.set(0);
+        }
 
         for (int yStart : linesToClear) {
             for (int y = yStart; y > 0; y--) {
@@ -406,6 +419,10 @@ public class TetrisGame {
 
     public IntegerProperty comboProperty() {
         return this.combo;
+    }
+
+    public StringProperty actionNotificationProperty() {
+        return this.actionNotification;
     }
 
     public boolean isRunning() {
